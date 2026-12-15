@@ -1,0 +1,38 @@
+# Hệ điều hành & IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+
+# Biến môi trường & bí mật
+.env
+.env.*
+!.env.example
+may-chu/.env
+may-chu/.env.*
+!may-chu/.env.example
+
+# Thư viện cài tự động
+vendor/
+node_modules/
+may-chu/vendor/
+giao-dien/node_modules/
+
+# Build & cache tạm
+may-chu/storage/*.key
+may-chu/storage/framework/cache/data/*
+may-chu/storage/framework/sessions/*
+may-chu/storage/framework/views/*
+may-chu/storage/logs/*.log
+may-chu/bootstrap/cache/*.php
+!may-chu/bootstrap/cache/.gitignore
+may-chu/public/build/
+may-chu/public/hot
+may-chu/public/storage
+may-chu/database/*.sqlite
+giao-dien/dist/
+giao-dien/.angular/cache/
+giao-dien/tmp/
