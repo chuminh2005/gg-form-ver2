@@ -1,13 +1,46 @@
-* {
+@import './app/dung-chung/xac-thuc.css';
+
+:root {
+  --nen-trang: #f6f5f9;
+  --nen-the: #ffffff;
+  --nen-phu: #f2f0f7;
+  --vien: #e4e0ee;
+  --vien-dam: #d4cee2;
+  --chu-chinh: #181622;
+  --chu-phu: #5c576e;
+  --chu-mo: #847e96;
+  --mau-chinh: #5b3fd9;
+  --mau-chinh-hover: #4930bd;
+  --mau-chinh-nhat: #f2effd;
+  --mau-chinh-vien: #d8cff9;
+  --mau-loi: #c92a3e;
+  --mau-loi-nhat: #fdf1f3;
+  --mau-loi-vien: #f6c8cf;
+  --mau-tot: #147a4c;
+  --mau-canh-bao: #c27803;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #111;
-  background: #fff;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--chu-chinh);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(91, 63, 217, 0.05), transparent 36%),
+    radial-gradient(circle at 100% 100%, rgba(91, 63, 217, 0.04), transparent 36%),
+    var(--nen-trang);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -16,12 +49,21 @@ a {
 
 button {
   font: inherit;
-  padding: 6px 12px;
-  border: 1px solid #222;
-  background: #fff;
+  padding: 8px 14px;
+  border: 1px solid var(--vien-dam);
+  border-radius: 9px;
+  background: var(--nen-the);
+  color: var(--chu-chinh);
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-button:hover {
-  background: #f2f2f2;
+button:hover:not(:disabled) {
+  background: var(--nen-phu);
+  border-color: #c2bad4;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
 }

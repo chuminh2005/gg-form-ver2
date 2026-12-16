@@ -1,0 +1,305 @@
+<section class="khung-xac-thuc-bao" aria-labelledby="tieu-de-dang-ky">
+  <div class="the-xac-thuc">
+    <aside class="cot-gioi-thieu" aria-hidden="true">
+      <div>
+        <span class="nhan-nen-tang">
+          <span class="cham-nhan"></span>
+          Khởi tạo trong vài giây
+        </span>
+        <h2 class="tieu-de-gioi-thieu">Khởi tạo không gian biểu mẫu chuyên nghiệp.</h2>
+        <p class="mo-ta-gioi-thieu">
+          Tạo tài khoản để tham gia làm bài, lưu lịch sử phản hồi và sẵn sàng cộng tác trên các biểu
+          mẫu được chia sẻ.
+        </p>
+      </div>
+
+      <div class="ban-xem-truoc">
+        <div class="vien-tren-mau"></div>
+        <div class="noi-dung-mau">
+          <div class="dong-nhan-mau">
+            <span>Ngân hàng câu hỏi</span>
+            <span class="the-nho-mau">Phiên bản v2</span>
+          </div>
+          <p class="cau-hoi-mau">Phân loại theo chủ đề &amp; độ khó <span style="white-space: nowrap">(Dễ · Trung bình · Khó)</span></p>
+          <div class="nhom-lua-chon-mau">
+            <div class="lua-chon-mau da-chon">
+              <span class="nut-tron-mau"></span>
+              <span>Bảo toàn đề đã phát hành khi chỉnh sửa</span>
+            </div>
+            <div class="lua-chon-mau">
+              <span class="nut-tron-mau"></span>
+              <span>Chia sẻ phân quyền xem, sửa hoặc chủ sở hữu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="danh-sach-tinh-nang">
+        <li>
+          <svg class="bieu-tuong-tich" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="10" r="8" />
+            <path d="m6.8 10.2 2.1 2.1 4.4-4.5" />
+          </svg>
+          <span>Hỗ trợ tự luận, trắc nghiệm, thang đo &amp; lưới</span>
+        </li>
+        <li>
+          <svg class="bieu-tuong-tich" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="10" r="8" />
+            <path d="m6.8 10.2 2.1 2.1 4.4-4.5" />
+          </svg>
+          <span>Bảo mật mật khẩu &amp; xác thực phiên bằng token</span>
+        </li>
+        <li>
+          <svg class="bieu-tuong-tich" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10" cy="10" r="8" />
+            <path d="m6.8 10.2 2.1 2.1 4.4-4.5" />
+          </svg>
+          <span>Xem kết quả ngay sau khi nộp hoặc công bố</span>
+        </li>
+      </ul>
+    </aside>
+
+    <div class="cot-bieu-mau">
+      <div class="thanh-chuyen-tab" role="tablist" aria-label="Chuyển đổi trang xác thực">
+        <a routerLink="/dang-nhap" class="muc-tab" role="tab" aria-selected="false">Đăng nhập</a>
+        <a routerLink="/dang-ky" class="muc-tab dang-chon" role="tab" aria-selected="true">
+          Đăng ký
+        </a>
+      </div>
+
+      <h2 id="tieu-de-dang-ky" class="tieu-de-form">Tạo tài khoản mới</h2>
+      <p class="mo-ta-form">Điền thông tin bên dưới để bắt đầu sử dụng GG Form Ver2.</p>
+
+      @if (xacThuc.trangThaiDangNhap()) {
+        @let nd = xacThuc.nguoiDungHienTai();
+        <div class="thong-bao-phien" role="status">
+          <p>
+            Đang đăng nhập: <strong>{{ nd?.full_name || nd?.email }}</strong>
+          </p>
+          <div class="hanh-dong-phien">
+            <a routerLink="/bieu-mau" class="lien-ket-phien">Về biểu mẫu</a>
+            <button type="button" class="nut-phien-phu" (click)="dangXuatNhanh()">Đăng xuất</button>
+          </div>
+        </div>
+      }
+
+      @if (loiChung()) {
+        <div class="thong-bao-loi" role="alert">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" />
+            <path d="M10 6.5v4" />
+            <circle cx="10" cy="13.5" r="0.6" fill="currentColor" />
+          </svg>
+          <span>{{ loiChung() }}</span>
+        </div>
+      }
+
+      <form class="bieu-mau-xac-thuc" (ngSubmit)="guiForm()" novalidate>
+        <div class="luoi-hai-cot">
+          <div class="nhom-truong">
+            <label class="nhan-truong" for="dk-full-name">
+              Họ và tên<span class="dau-bat-buoc" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="dk-full-name"
+              class="o-nhap"
+              [class.co-loi]="!!loiTruong()['full_name']"
+              type="text"
+              name="full_name"
+              autocomplete="name"
+              placeholder="Nguyễn Văn A"
+              [ngModel]="fullName()"
+              (ngModelChange)="capNhatHoTen($event)"
+              [attr.aria-invalid]="loiTruong()['full_name'] ? 'true' : null"
+              [attr.aria-describedby]="loiTruong()['full_name'] ? 'dk-full-name-loi' : null"
+              required
+            />
+            @if (loiTruong()['full_name']) {
+              <p id="dk-full-name-loi" class="loi-nho">{{ loiTruong()['full_name'] }}</p>
+            }
+          </div>
+
+          <div class="nhom-truong">
+            <label class="nhan-truong" for="dk-username">
+              Tên đăng nhập<span class="dau-bat-buoc" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="dk-username"
+              class="o-nhap"
+              [class.co-loi]="!!loiTruong()['username']"
+              type="text"
+              name="username"
+              autocomplete="username"
+              placeholder="nguyenvana"
+              [ngModel]="username()"
+              (ngModelChange)="capNhatUsername($event)"
+              [attr.aria-invalid]="loiTruong()['username'] ? 'true' : null"
+              [attr.aria-describedby]="loiTruong()['username'] ? 'dk-username-loi' : null"
+              required
+            />
+            @if (loiTruong()['username']) {
+              <p id="dk-username-loi" class="loi-nho">{{ loiTruong()['username'] }}</p>
+            }
+          </div>
+        </div>
+
+        <div class="nhom-truong">
+          <label class="nhan-truong" for="dk-email">
+            Email<span class="dau-bat-buoc" aria-hidden="true">*</span>
+          </label>
+          <div class="o-nhap-bao">
+            <svg class="bieu-tuong-truong" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+              <path d="m3.5 6 6.5 4.8L16.5 6" />
+            </svg>
+            <input
+              id="dk-email"
+              class="o-nhap co-icon-trai"
+              [class.co-loi]="!!loiTruong()['email']"
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="ban@example.com"
+              [ngModel]="email()"
+              (ngModelChange)="capNhatEmail($event)"
+              [attr.aria-invalid]="loiTruong()['email'] ? 'true' : null"
+              [attr.aria-describedby]="loiTruong()['email'] ? 'dk-email-loi' : null"
+              required
+            />
+          </div>
+          @if (loiTruong()['email']) {
+            <p id="dk-email-loi" class="loi-nho">{{ loiTruong()['email'] }}</p>
+          }
+        </div>
+
+        <div class="luoi-hai-cot">
+          <div class="nhom-truong">
+            <label class="nhan-truong" for="dk-password">
+              Mật khẩu<span class="dau-bat-buoc" aria-hidden="true">*</span>
+            </label>
+            <div class="o-nhap-bao">
+              <input
+                id="dk-password"
+                class="o-nhap co-nut-phai"
+                [class.co-loi]="!!loiTruong()['password']"
+                [type]="hienMatKhau() ? 'text' : 'password'"
+                name="password"
+                autocomplete="new-password"
+                placeholder="Tối thiểu 6 ký tự"
+                [ngModel]="password()"
+                (ngModelChange)="capNhatMatKhau($event)"
+                [attr.aria-invalid]="loiTruong()['password'] ? 'true' : null"
+                [attr.aria-describedby]="loiTruong()['password'] ? 'dk-password-loi' : null"
+                required
+              />
+              <button
+                type="button"
+                class="nut-an-hien-mk"
+                (click)="doiHienMatKhau()"
+                [attr.aria-label]="hienMatKhau() ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'"
+                [attr.aria-pressed]="hienMatKhau()"
+              >
+                @if (hienMatKhau()) {
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3l14 14" />
+                    <path d="M8.6 8.6a2 2 0 0 0 2.8 2.8" />
+                    <path d="M6.2 6.3C4.4 7.4 3.1 9 2.5 10c1.4 2.5 4.2 4.5 7.5 4.5 1.4 0 2.7-.3 3.8-1" />
+                    <path d="M9 5.6c.3-.1.7-.1 1-.1 3.3 0 6.1 2 7.5 4.5-.5.9-1.2 1.8-2.1 2.5" />
+                  </svg>
+                } @else {
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 10c1.4-2.5 4.2-4.5 7.5-4.5s6.1 2 7.5 4.5c-1.4 2.5-4.2 4.5-7.5 4.5S3.9 12.5 2.5 10Z" />
+                    <circle cx="10" cy="10" r="2.2" />
+                  </svg>
+                }
+              </button>
+            </div>
+            @if (loiTruong()['password']) {
+              <p id="dk-password-loi" class="loi-nho">{{ loiTruong()['password'] }}</p>
+            } @else if (doManhMatKhau(); as dm) {
+              <div
+                class="do-manh-mk"
+                [class.yeu]="dm.lop === 'yeu'"
+                [class.trung-binh]="dm.lop === 'trung-binh'"
+                [class.manh]="dm.lop === 'manh'"
+                aria-live="polite"
+              >
+                <div class="thanh-do-manh" aria-hidden="true">
+                  <span class="vach-do-manh" [class.bat]="dm.muc >= 1"></span>
+                  <span class="vach-do-manh" [class.bat]="dm.muc >= 2"></span>
+                  <span class="vach-do-manh" [class.bat]="dm.muc >= 3"></span>
+                </div>
+                <span class="nhan-do-manh">{{ dm.nhan }}</span>
+              </div>
+            } @else {
+              <p class="goi-y-nho">Ít nhất 6 ký tự.</p>
+            }
+          </div>
+
+          <div class="nhom-truong">
+            <label class="nhan-truong" for="dk-xac-nhan">
+              Xác nhận mật khẩu<span class="dau-bat-buoc" aria-hidden="true">*</span>
+            </label>
+            <div class="o-nhap-bao">
+              <input
+                id="dk-xac-nhan"
+                class="o-nhap co-nut-phai"
+                [class.co-loi]="!!loiTruong()['xac_nhan_mat_khau']"
+                [type]="hienXacNhan() ? 'text' : 'password'"
+                name="xac_nhan_mat_khau"
+                autocomplete="new-password"
+                placeholder="Nhập lại mật khẩu"
+                [ngModel]="xacNhanMatKhau()"
+                (ngModelChange)="capNhatXacNhan($event)"
+                [attr.aria-invalid]="loiTruong()['xac_nhan_mat_khau'] ? 'true' : null"
+                [attr.aria-describedby]="loiTruong()['xac_nhan_mat_khau'] ? 'dk-xac-nhan-loi' : null"
+                required
+              />
+              <button
+                type="button"
+                class="nut-an-hien-mk"
+                (click)="doiHienXacNhan()"
+                [attr.aria-label]="hienXacNhan() ? 'Ẩn mật khẩu xác nhận' : 'Hiện mật khẩu xác nhận'"
+                [attr.aria-pressed]="hienXacNhan()"
+              >
+                @if (hienXacNhan()) {
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3l14 14" />
+                    <path d="M8.6 8.6a2 2 0 0 0 2.8 2.8" />
+                    <path d="M6.2 6.3C4.4 7.4 3.1 9 2.5 10c1.4 2.5 4.2 4.5 7.5 4.5 1.4 0 2.7-.3 3.8-1" />
+                    <path d="M9 5.6c.3-.1.7-.1 1-.1 3.3 0 6.1 2 7.5 4.5-.5.9-1.2 1.8-2.1 2.5" />
+                  </svg>
+                } @else {
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 10c1.4-2.5 4.2-4.5 7.5-4.5s6.1 2 7.5 4.5c-1.4 2.5-4.2 4.5-7.5 4.5S3.9 12.5 2.5 10Z" />
+                    <circle cx="10" cy="10" r="2.2" />
+                  </svg>
+                }
+              </button>
+            </div>
+            @if (loiTruong()['xac_nhan_mat_khau']) {
+              <p id="dk-xac-nhan-loi" class="loi-nho">{{ loiTruong()['xac_nhan_mat_khau'] }}</p>
+            }
+          </div>
+        </div>
+
+        <p class="ghi-chu-vai-tro">
+          Tài khoản mới được cấp vai trò <strong>Người làm bài</strong> mặc định.
+        </p>
+
+        <button type="submit" class="nut-chinh" [disabled]="dangGui()">
+          @if (dangGui()) {
+            <span class="vong-xoay" aria-hidden="true"></span>
+            <span>Đang tạo tài khoản...</span>
+          } @else {
+            <span>Tạo tài khoản</span>
+          }
+        </button>
+      </form>
+
+      <p class="chan-form">
+        Đã có tài khoản? <a routerLink="/dang-nhap">Đăng nhập</a>
+      </p>
+    </div>
+  </div>
+</section>

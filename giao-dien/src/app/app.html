@@ -1,10 +1,52 @@
 <header class="thanh-tren">
-  <h1 class="ten-ung-dung"><a routerLink="/">{{ title() }}</a></h1>
-  <nav class="menu">
-    <a routerLink="/bieu-mau">Biểu mẫu</a>
-    <a routerLink="/ngan-hang-cau-hoi">Ngân hàng câu hỏi</a>
-    <a routerLink="/dang-nhap">Đăng nhập</a>
-  </nav>
+  <div class="thanh-tren-noi-dung">
+    <div class="nhom-trai">
+      <a routerLink="/" class="thuong-hieu" aria-label="Trang chủ GG Form Ver2">
+        <span class="logo-hop" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="3" />
+            <circle cx="8.5" cy="9" r="1" fill="currentColor" stroke="none" />
+            <path d="M11.5 9h4.5" />
+            <circle cx="8.5" cy="13" r="1" fill="currentColor" stroke="none" />
+            <path d="M11.5 13h4.5" />
+            <path d="M8 17h5" />
+          </svg>
+        </span>
+        <h1 class="ten-ung-dung">{{ title() }}</h1>
+      </a>
+
+      <nav class="menu-chinh" aria-label="Điều hướng chính">
+        <a routerLink="/bieu-mau" routerLinkActive="dang-chon">Biểu mẫu</a>
+        <a routerLink="/ngan-hang-cau-hoi" routerLinkActive="dang-chon">Ngân hàng câu hỏi</a>
+      </nav>
+    </div>
+
+    <div class="khu-vuc-tai-khoan">
+      @if (xacThuc.trangThaiDangNhap()) {
+        @let nd = xacThuc.nguoiDungHienTai();
+        <div class="the-nguoi-dung">
+          <span class="anh-dai-dien" aria-hidden="true">{{ layChuCai(nd?.full_name) }}</span>
+          <div class="thong-tin-nguoi-dung">
+            <span class="ten-hien-thi">{{ nd?.full_name || 'Đang tải...' }}</span>
+            @if (nd?.vai_tro?.code) {
+              <span class="vai-tro-nho">{{ layTenVaiTro(nd?.vai_tro?.code) }}</span>
+            }
+          </div>
+        </div>
+        <button
+          type="button"
+          class="nut-dang-xuat"
+          [disabled]="dangDangXuat()"
+          (click)="dangXuat()"
+        >
+          {{ dangDangXuat() ? 'Đang thoát...' : 'Đăng xuất' }}
+        </button>
+      } @else {
+        <a routerLink="/dang-nhap" routerLinkActive="dang-chon" class="nut-lien-ket">Đăng nhập</a>
+        <a routerLink="/dang-ky" routerLinkActive="dang-chon" class="nut-lien-ket-chinh">Đăng ký</a>
+      }
+    </div>
+  </div>
 </header>
 
 <main class="noi-dung">

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\ChuDe;
+use App\Models\MucDoKho;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -10,29 +12,50 @@ class DanhMucController extends Controller
 {
     public function danhSachChuDe(Request $request): JsonResponse
     {
+        
+        $dsChuDe = ChuDe::orderBy('name')->get();
         return response()->json([
-            'thong_bao' => 'Chuc nang DanhMucController::danhSachChuDe dang duoc xay dung.',
-        ], 501);
+            'du_lieu' => $dsChuDe,
+        ]);
+        
     }
 
+    
     public function taoChuDe(Request $request): JsonResponse
     {
+        $duLieu = $request->validate([
+            'name' => ['required', 'string', 'max:150', 'unique:topics,name'],
+            'description' => ['nullable', 'string'],
+        ]);
+
+        $chuDe = ChuDe::create([
+            'name' => $duLieu['name'],
+            'description' => $duLieu['description'] ?? null,
+            'created_by' => $request->user()->id_user,
+        ]);
+
         return response()->json([
-            'thong_bao' => 'Chuc nang DanhMucController::taoChuDe dang duoc xay dung.',
-        ], 501);
+            'thong_bao' => 'Tao chu de thanh cong.',
+            'du_lieu' => $chuDe,
+        ], 201);
     }
 
-    public function danhSachDoKho(Request $request): JsonResponse
+   
+    public function danhSachDoKho(): JsonResponse
     {
+        $dsDoKho = MucDoKho::orderBy('level_rank')->get();
+
         return response()->json([
-            'thong_bao' => 'Chuc nang DanhMucController::danhSachDoKho dang duoc xay dung.',
-        ], 501);
+            'du_lieu' => $dsDoKho,
+        ]);
     }
 
     public function danhSachLoaiCauHoi(Request $request): JsonResponse
     {
+       
+        $dsLoaiCauHoi = \App\Models\LoaiCauHoi::orderBy('id_quiz_type')->get();
         return response()->json([
-            'thong_bao' => 'Chuc nang DanhMucController::danhSachLoaiCauHoi dang duoc xay dung.',
-        ], 501);
+            'du_lieu' => $dsLoaiCauHoi,
+        ]);
     }
 }

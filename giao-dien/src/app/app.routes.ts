@@ -3,18 +3,22 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
+    title: 'GG Form Ver2 — Biểu mẫu & Đề thi thông minh',
     loadComponent: () => import('./trang/trang-chu/trang-chu').then((m) => m.TrangChu),
   },
   {
     path: 'dang-nhap',
+    title: 'Đăng nhập — GG Form Ver2',
     loadComponent: () => import('./trang/dang-nhap/dang-nhap').then((m) => m.DangNhap),
   },
   {
     path: 'dang-ky',
+    title: 'Đăng ký — GG Form Ver2',
     loadComponent: () => import('./trang/dang-ky/dang-ky').then((m) => m.DangKy),
   },
   {
     path: 'bieu-mau',
+    title: 'Danh sách biểu mẫu — GG Form Ver2',
     loadComponent: () => import('./trang/danh-sach-bieu-mau/danh-sach-bieu-mau').then((m) => m.DanhSachBieuMau),
   },
   {
@@ -23,6 +27,7 @@ export const routes: Routes = [
   },
   {
     path: 'ngan-hang-cau-hoi',
+    title: 'Ngân hàng câu hỏi — GG Form Ver2',
     loadComponent: () => import('./trang/ngan-hang-cau-hoi/ngan-hang-cau-hoi').then((m) => m.NganHangCauHoi),
   },
   {
